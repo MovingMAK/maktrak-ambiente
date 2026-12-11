@@ -1,10 +1,14 @@
 # Diretivas gerais para agentes de IA
 
-Versão 1.4 — 2026-11-24 · ao alterar este arquivo, bumpe a versão
+Versão 1.5 — 2026-12-11 · ao alterar este arquivo, bumpe a versão
 
 Regras de comportamento que valem para qualquer repositório que referencie este
 documento. Ele não descreve o projeto: cada repositório mantém seu próprio
 `AGENTS.md` com as regras específicas, comandos e restrições locais.
+
+## Manutenção deste documento
+
+- **Regra que não nasceu de prejuízo concreto não entra.** O guia é curto porque só carrega o que já custou caro; diretiva genérica de bom comportamento já se supõe e não vira item. Regra cujo prejuízo deixou de existir sai na mesma sessão em que se percebe.
 
 ## Precedência
 
@@ -97,12 +101,18 @@ Contexto é recurso escasso, e o que entra nele fica até o fim da sessão. Cada
 - Nunca versione segredo (token, chave, senha, credencial, `.env`) nem o exponha em
   log, exemplo ou mensagem.
 
+## Commits
+
+- **Um assunto por commit.** Mudança com dois motivos são dois commits: cada um compila, se explica sozinho pelo título e se reverte sem levar o outro junto. Documentação que acompanha a mudança entra no mesmo commit; ajuste vizinho sem relação, em outro.
+- **Corrigir o commit anterior é `amend`, não um commit de conserto.** Arquivo esquecido, formatação, mensagem errada, revisão do humano: entra no commit anterior com `git commit --amend --no-edit` (`-m` novo se a mensagem também muda). O histórico que se lê é a sequência de assuntos, não a de tentativas — um commit "corrige o anterior" é ruído em cima de ruído. Vale para o que ainda não foi publicado; commit que já saiu, não se reescreve.
+
 ## Limites de atuação
 
 - **Git:** use apenas o comando pedido no prompt atual e os passos mínimos que o
   completam — pedido de commit inclui o `add` dos arquivos citados. Nunca, por
-  iniciativa própria: `push`, `branch`, `tag`, `merge`, `rebase`, `amend`, `reset`,
-  `stash` ou qualquer variante com `--force`.
+  iniciativa própria: `push`, `branch`, `tag`, `merge`, `rebase`, `reset`, `stash`
+  ou qualquer variante com `--force`. `amend` é a exceção: corrigir o commit anterior
+  é `amend` (§ Commits), e só enquanto ele não foi publicado.
 - **Conflito de merge:** o padrão da empresa é commitar o merge com os marcadores de
   conflito e resolvê-los no commit imediatamente seguinte, em vez de segurar o merge
   aberto. Não trate isso como erro nem proponha reescrever o histórico para
@@ -120,3 +130,4 @@ Contexto é recurso escasso, e o que entra nele fica até o fim da sessão. Cada
   uma mudança desse tipo, alerte-o a consultar o líder técnico.
 - **Comentários:** só o que o código não diz. Decisão de momento ou plano ("por ora
   desligado para focar em X") pertence ao TODO ou à documentação, não ao código.
+- **Comentário não é diário:** não conte o que já foi tentado, quem quebrou o quê nem a data do achado. Isso é do commit e do `TODO.md`; no código fica só o que é preciso saber para lê-lo.
